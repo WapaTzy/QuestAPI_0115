@@ -1,6 +1,5 @@
 <resources>
-
-    <string name="back">back</string>
+    <string name="entry_siswa">Tambah Siswa</string>
     <string name="nama">Nama Siswa*</string>
     <string name="alamat">Alamat Siswa*</string>
     <string name="telpon">Telpon Siswa*</string>
