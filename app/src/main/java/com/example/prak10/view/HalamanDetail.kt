@@ -85,61 +85,70 @@ fun DetailSiswaScreen(
     }
 }
 
-
 @Composable
-fun DetailDataSiswa(
-    siswa: DataSiswa,
+private fun BodyDetailSiswa(
+    statusUIDetail: StatusUIDetail,
+    onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Card(
-        modifier = modifier,
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+    Column(
+        modifier = modifier.padding(
+            dimensionResource(id = R.dimen.padding_medium)
+        ),
+        verticalArrangement = Arrangement.spacedBy(
+            dimensionResource(id = R.dimen.padding_medium)
         )
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(
-                    dimensionResource(id = R.dimen.padding_medium)
-                ),
-            verticalArrangement = Arrangement.spacedBy(
-                dimensionResource(id = R.dimen.padding_medium)
-            )
+        var deleteConfirmationRequired by rememberSaveable {
+            mutableStateOf(false)
+        }
+
+        when (statusUIDetail) {
+            StatusUIDetail.Loading -> {
+                CircularProgressIndicator()
+            }
+
+            StatusUIDetail.Error -> {
+                Text("Gagal mengambil data siswa")
+            }
+
+            is StatusUIDetail.Success -> {
+                DetailDataSiswa(
+                    siswa = statusUIDetail.satuSiswa,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+
+        OutlinedButton(
+            onClick = {
+                deleteConfirmationRequired = true
+            },
+            enabled = statusUIDetail is StatusUIDetail.Success,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth()
         ) {
-            BarisDetailData(
-                labelResID = R.string.nama,
-                itemDetail = siswa.nama,
-                modifier = Modifier.padding(
-                    horizontal = dimensionResource(
-                        id = R.dimen.padding_medium
-                    )
-                )
-            )
+            Text(stringResource(R.string.delete))
+        }
 
-            BarisDetailData(
-                labelResID = R.string.alamat,
-                itemDetail = siswa.alamat,
+        if (deleteConfirmationRequired) {
+            DeleteConfirmationDialog(
+                onDeleteConfirm = {
+                    deleteConfirmationRequired = false
+                    onDelete()
+                },
+                onDeleteCancel = {
+                    deleteConfirmationRequired = false
+                },
                 modifier = Modifier.padding(
-                    horizontal = dimensionResource(
-                        id = R.dimen.padding_medium
-                    )
-                )
-            )
-
-            BarisDetailData(
-                labelResID = R.string.telpon,
-                itemDetail = siswa.telpon,
-                modifier = Modifier.padding(
-                    horizontal = dimensionResource(
-                        id = R.dimen.padding_medium
-                    )
+                    dimensionResource(id = R.dimen.padding_medium)
                 )
             )
         }
     }
 }
+
+
 
 @Composable
 private fun BarisDetailData(
