@@ -148,23 +148,58 @@ private fun BodyDetailSiswa(
     }
 }
 
-
-
 @Composable
-private fun BarisDetailData(
-    @StringRes labelResID: Int,
-    itemDetail: String,
+fun DetailDataSiswa(
+    siswa: DataSiswa,
     modifier: Modifier = Modifier
 ) {
-    Row(modifier = modifier) {
-        Text(stringResource(labelResID))
-
-        Spacer(modifier = Modifier.weight(1f))
-
-        Text(
-            text = itemDetail,
-            fontWeight = FontWeight.Bold
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
         )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    dimensionResource(id = R.dimen.padding_medium)
+                ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(id = R.dimen.padding_medium)
+            )
+        ) {
+            BarisDetailData(
+                labelResID = R.string.nama,
+                itemDetail = siswa.nama,
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(
+                        id = R.dimen.padding_medium
+                    )
+                )
+            )
+
+            BarisDetailData(
+                labelResID = R.string.alamat,
+                itemDetail = siswa.alamat,
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(
+                        id = R.dimen.padding_medium
+                    )
+                )
+            )
+
+            BarisDetailData(
+                labelResID = R.string.telpon,
+                itemDetail = siswa.telpon,
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(
+                        id = R.dimen.padding_medium
+                    )
+                )
+            )
+        }
     }
 }
 
