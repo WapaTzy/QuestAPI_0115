@@ -1,15 +1,37 @@
+
 package com.example.prak10.apiservice
 
 import com.example.prak10.modeldata.DataSiswa
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
+import retrofit2.http.Query
 
 interface ServiceApiSiswa {
-    @GET("bacaTeman.php")
+
+    @GET("bacateman.php")
     suspend fun getSiswa(): List<DataSiswa>
 
     @POST("insertTM.php")
-    suspend fun postSiswa(@Body dataSiswa: DataSiswa):retrofit2
-    .Response<Void>
+    suspend fun postSiswa(
+        @Body dataSiswa: DataSiswa
+    ): retrofit2.Response<Void>
+
+    @GET("baca1teman.php")
+    suspend fun getSatuSiswa(
+        @Query("id") id: Int
+    ): DataSiswa
+
+    @PUT("editTM.php")
+    suspend fun editSatuSiswa(
+        @Query("id") id: Int,
+        @Body dataSiswa: DataSiswa
+    ): retrofit2.Response<Void>
+
+    @DELETE("deleteTM.php")
+    suspend fun hapusSatuSiswa(
+        @Query("id") id: Int
+    ): retrofit2.Response<Void>
 }
